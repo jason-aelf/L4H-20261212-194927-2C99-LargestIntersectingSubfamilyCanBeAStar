@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Extra points of the ground set have empty stars, and nonemptiness of the ground set supplies a center even when all stars are empty.",
+      "clause": "ground-set",
+      "conclusion": "Every family in the historical domain can be represented by the frozen finite ground type without changing its intersecting subfamilies or the stars centered in its union.",
+      "definitions": "A value of Set (Set X) represents a family of subsets of X, and the union of the members of a historical independence system provides a finite ground set.",
+      "dependencies": "Fintype supplies finite enumeration of the ground type, and therefore its powerset and every subfamily of that powerset are finite.",
+      "hypotheses": "The 1972 report assumes a finite family of finite sets with at least two members, so the union of its members is finite and contains a point.",
+      "nonvacuity": "A one-point ground set and the family consisting of the empty set and the whole ground set satisfy both the historical hypotheses and the frozen hypotheses.",
+      "quantifiers": "The proposition ranges over every finite nonempty ground type X and every family F of subsets of X before choosing a center.",
+      "scope_and_credit": "Chvátal states the problem for independence systems in Problem 25 of the June 1972 Stanford report, and the report abstract credits Problems 17 through 26 to him.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every nonempty lower set of subsets contains the empty set, and the empty family satisfies lower closure vacuously.",
+      "clause": "hereditary",
+      "conclusion": "The frozen lower-set predicate agrees with the closure axiom of the historical independence system and with the decreasing-family hypothesis of Theorem 1.1.",
+      "definitions": "The order on Set X is inclusion, so IsLowerSet F means that membership in F passes from a set to each of its subsets.",
+      "dependencies": "Inclusion of subsets supplies the order used by Mathlib's IsLowerSet predicate.",
+      "hypotheses": "The implication uses membership of A in F and inclusion of B in A as its premises.",
+      "nonvacuity": "On a two-point ground set, the family consisting only of the full two-point set fails the frozen condition because it omits a singleton subset.",
+      "quantifiers": "Every member A of F and every subset B of A are subject to the closure condition.",
+      "scope_and_credit": "Chvátal's 1974 theorem on printed pages 61 and 62 assumes closure whenever a candidate subset injects into an existing member by a map that sends each point to a point at least as large. Inclusion gives such an injection, while the hereditary family containing the empty set and the singleton at 2 omits the singleton at 1 and therefore fails the ordered-injection condition on the labeled ground set with points 1 and 2. The 1974 bound by the star at 1 is cited as a special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking A equal to B rules out the empty set as a member of any intersecting G. If the historical phrase about two disjoint sets is read as referring to distinct members, the sole additional possibility is the singleton family whose member is the empty set. Its size is at most the size of a star on the historical domain because that domain contains a nonempty member.",
+      "clause": "intersecting-subfamilies",
+      "conclusion": "The premise admits every intersecting subfamily under Chang, Liu, and Liu's convention, including the empty subfamily.",
+      "definitions": "The predicate (A ∩ B).Nonempty asserts a common element of A and B.",
+      "dependencies": "The supplied Mathlib definition of Set.Intersecting quantifies over two arbitrary members and asserts that they are non-disjoint. For subsets this agrees with the explicit nonempty-intersection predicate used here.",
+      "hypotheses": "The bound is conditional on inclusion of G in F and nonempty intersection for all pairs of members of G.",
+      "nonvacuity": "On three points the family of all three two-element subsets satisfies the pairwise hypothesis even though the three sets have no common point.",
+      "quantifiers": "For the chosen center, every subfamily G of F is tested, and the intersection premise quantifies over every ordered pair of members, including equal members.",
+      "scope_and_credit": "The explicit pairwise convention is stated in the introduction of Chang, Liu, and Liu's arXiv version 1. At the fixed Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b, Erdos701.erdos_701 uses the equivalent Set.Intersecting premise and ends in sorry, so that file supplies a comparison statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties between centers leave a choice of witnesses with the same bound, and the empty G gives a left cardinal of zero.",
+      "clause": "uniform-star-bound",
+      "conclusion": "Choose a center whose star size is largest. The star furnished for each individual G by Theorem 1.1 has size at most that largest size, so the chosen center supplies the displayed inequality for every G.",
+      "definitions": "The subtype on the right consists of exactly the members of F that contain x, and Cardinal.mk measures the cardinality of each displayed subtype.",
+      "dependencies": "A bijection of a finite nonempty X with an initial segment of positive integers transports inclusion, intersection, and star sizes. For the external Lean result, classical decidable equality and finite enumeration give the inclusion-preserving correspondence between subsets and finite subsets, and between set families and finite families. Finite-family sizes and filtered-star sizes then agree with the corresponding subtype cardinals.",
+      "hypotheses": "The star sizes form a nonempty finite collection because the ground set is finite and nonempty.",
+      "nonvacuity": "For the hereditary family consisting of the empty set and the singleton at the second point of a two-point ground set, the one-member intersecting family forces the center to be the second point.",
+      "quantifiers": "The existential center occurs before the universal subfamily quantifier, so it may depend on F and works simultaneously for every eligible G.",
+      "scope_and_credit": "Fan Chang, Hong Liu, and Miao Liu prove the bound in their arXiv version 1, Theorem 1.1. Section 4 extends an arbitrary intersecting subfamily to a maximal intersecting family in the whole Boolean cube and uses Corollary 1.3 with equation (17) to bound the size of its intersection with the hereditary family by the largest star size. Palomar's mechanical report lists ChvatalSubmission.chvatal from Solution.lean among nine matched challenge and solution declarations in run 35180238681 attempt 1, using Lean 4.33.1 and Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474. This is external verification of the general finite-set theorem from which the frozen bound follows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Several full stars can share the maximum size, and a largest intersecting subfamily with no common element can tie them.",
+      "clause": "maximum-star-equivalence",
+      "conclusion": "A full star that bounds all intersecting subfamilies is itself a largest one. Conversely, a largest historical star can be enlarged to the full star through a common element, which is intersecting and has the same maximum size.",
+      "definitions": "A family with a common element x, in the historical sense of a star, is contained in the full star through x used by the frozen statement.",
+      "dependencies": "The fixed-center conclusion uses the maximum of finite star sizes. In the pinned external library, Chvatal.exists_largest_intersecting_star in Chvatal/Main.lean makes exactly this selection with Finset.exists_max_image on the ground type and then composes the two cardinality inequalities.",
+      "hypotheses": "Each full star is a subfamily of F and is intersecting because its members share its center.",
+      "nonvacuity": "For the family of all subsets of size at most two on three points, a star contains one singleton and two pairs, while the three pairs form a nonstar of the same size. Any intersecting subfamily containing a singleton lies in that point's star, and a subfamily containing only pairs has at most three members.",
+      "quantifiers": "For each hereditary F, the original question asks for at least one star attaining the maximum among all intersecting subfamilies of F.",
+      "scope_and_credit": "The source sentence is “Among the largest intersecting subfamilies of an independence system, there is always a star.” It appears in Chvátal's Problem 25 on printed page 16, PDF page 18. Ellis, Filmus, and Friedgut give a direct spectral proof of the same maximum-star statement in Theorem 1 and Section 2 of arXiv:2609.28404v3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The omitted empty ground set has no possible center. It contains no family in the historical domain, because its powerset has only one member.",
+      "clause": "historical-boundary",
+      "conclusion": "In either added case every star is empty and every intersecting subfamily is empty, so any point witnesses the zero-to-zero cardinal bound.",
+      "definitions": "The only one-member hereditary family consists of the empty set, since any nonempty member would force the empty set to be a second member.",
+      "dependencies": "These boundary conclusions follow directly from lower closure, the empty intersection, and nonemptiness of the ground type.",
+      "hypotheses": "For these cases the nonempty ground set still supplies a center, and the pairwise condition still tests a member against itself.",
+      "nonvacuity": "A hereditary family with at least two members contains a nonempty member and permits its singleton subfamily as an intersecting family of positive size.",
+      "quantifiers": "The frozen universal family quantifier includes hereditary families of size zero and one, with the same center and subfamily quantifiers as for larger families.",
+      "scope_and_credit": "The historical family-size exclusion is explicit in Problem 25 on printed page 16. The version 1 written proof applies on a nonempty finite ground set and explicitly allows an empty intersecting subfamily in Section 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90639a2970022df2dcc0b6343c4c8c424c5bd9f0389bf45e75f1941b803daca0",
+  "repository": "lean4human/L4H-20261212-194927-2C99-LargestIntersectingSubfamilyCanBeAStar",
+  "reviewer_operation": "site-review-f7WcIlOybq8XP_hcj4s9FTR4eYGbXN_8F9OcipDZzU8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The June 1972 Stanford report attributes Problems 17 through 26 to Václav Chvátal. Problem 25 on printed page 16 asks “Among the largest intersecting subfamilies of an independence system, there is always a star.” The family-size restriction is on the same page, and printed page 17 places the ordered-injection result and the projective-plane example in the context of the general conjecture. Every historical family is realized on its finite nonempty union. A largest subfamily with a common point extends to the full star at that point, and every full star is itself intersecting. These implications give the fixed-center formulation in both directions. The two extra hereditary families have zero maximum intersecting size and zero star sizes under the explicit pairwise convention. The same revision of the administrative record marks the 1972 report original-conjecture, Chang, Liu, and Liu and Ellis, Filmus, and Friedgut written-proof, and the Palomar registration prior-solution. Chvátal's 1974 ordered-injection result is a background citation. The frozen English and Chinese statements and assumptions agree with that record. All 36 formula occurrences rendered with KaTeX 0.19.1, and both readings preserve the scope and definitions.",
+  "source_digest": "4191bc4d804074eba42949e25b05118e3a8e0f463faf747eeed7c15507c6b736",
+  "target_id": "proposition"
+}
