@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-194927-2C99-LargestIntersectingSubfamilyCanBeAStar",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal F$ be a hereditary family of subsets of a finite nonempty set $X$. Does there always exist an element $x\\in X$ such that every intersecting subfamily $\\mathcal G\\subseteq\\mathcal F$ satisfies\n$$\n|\\mathcal G|\\leq \\bigl|\\{A\\in\\mathcal F\\mid x\\in A\\}\\bigr|?\n$$\nEquivalently, can a largest intersecting subfamily always be chosen to be a star?",
+          "title": "Chvátal’s conjecture on maximum intersecting subfamilies of hereditary set families",
+          "value": "The target expresses a single largest star for every finite hereditary family. It connects the original extremal set question to a checkable form of the finite-subfamily bound."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal F$ 是有限非空集 $X$ 的子集构成的遗传集族。是否总存在一个 $x\\in X$，使得每个相交子族 $\\mathcal G\\subseteq\\mathcal F$ 都满足\n$$\n|\\mathcal G|\\leq \\bigl|\\{A\\in\\mathcal F\\mid x\\in A\\}\\bigr|?\n$$\n等价地，基数最大的相交子族是否总可以取为一个星？",
+          "title": "Chvátal 关于遗传集族最大相交子族的猜想",
+          "value": "冻结命题表达每个有限遗传集族都有一个统一支配所有相交子族的最大星，把原有的极值集族问题与可核验的有限子族基数上界对应起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Václav Chvátal"
+        ],
+        "locator": "Problem 25, printed pp. 16–17. The conjecture and the restriction to families of at least two members are on p. 16 (PDF page 18). The report credits Problems 17–26 to Chvátal.",
+        "path": "README.md",
+        "prior_credit": "Chvátal proposed the general conjecture in 1972 and proved the ordered-injection special case. Chang, Liu, and Liu proved the general finite conjecture in Theorem 1.1 of their 2026 preprint. The Palomar registration credits Boon Suan Ho as maintainer of the GPT-6 formalization. Ellis, Filmus, and Friedgut gave a later direct spectral proof.",
+        "revision": "c95a4e892e681efa5c922421be5b79584dfb4ee1",
+        "sha256": "46cc6f15a1f0c86e39294592f5d893fda64303ec71e81620ba09a72d007baef7"
+      },
+      "state": "preparing",
+      "target_digest": "eb5f663b447d886e275f80bdca6efd4fb992a40aeb9b02176822d2f1a94361db"
+    }
+  }
 }
