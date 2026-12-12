@@ -31,8 +31,8 @@
         "locator": "Problem 25, printed pp. 16–17. The conjecture and the restriction to families of at least two members are on p. 16 (PDF page 18). The report credits Problems 17–26 to Chvátal.",
         "path": "README.md",
         "prior_credit": "Chvátal proposed the general conjecture in 1972 and proved the ordered-injection special case. Chang, Liu, and Liu proved the general finite conjecture in Theorem 1.1 of their 2026 preprint. The Palomar registration credits Boon Suan Ho as maintainer of the GPT-6 formalization. Ellis, Filmus, and Friedgut gave a later direct spectral proof.",
-        "revision": "c95a4e892e681efa5c922421be5b79584dfb4ee1",
-        "sha256": "46cc6f15a1f0c86e39294592f5d893fda64303ec71e81620ba09a72d007baef7"
+        "revision": "a25764399927027657278983fedf186c8dd41c3e",
+        "sha256": "4191bc4d804074eba42949e25b05118e3a8e0f463faf747eeed7c15507c6b736"
       },
       "state": "preparing",
       "target_digest": "eb5f663b447d886e275f80bdca6efd4fb992a40aeb9b02176822d2f1a94361db"
