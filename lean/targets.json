@@ -24,6 +24,30 @@
           "value": "冻结命题表达每个有限遗传集族都有一个统一支配所有相交子族的最大星，把原有的极值集族问题与可核验的有限子族基数上界对应起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty family and the singleton family containing the empty set give empty stars and empty intersecting subfamilies. A center still exists in the nonempty ground type. For the historical families with at least two members, a putative intersecting singleton consisting of the empty set under a distinct-pair convention is bounded by a star containing a singleton member.",
+        "correspondence": {
+          "conclusion": "There is a point whose full star has cardinality at least that of every intersecting subfamily of the given hereditary family. The full star itself attains that largest cardinality.",
+          "correspondence": "The frozen set-family type, inclusion order, explicit pairwise intersection, membership filter, and subtype cardinals represent the historical objects and the equivalent inequality in Erdős Problems 701. The center is chosen before the subfamily.",
+          "definitions": "An independence system is a finite family of finite sets closed under subsets. A full star consists of the members containing its center. An intersecting subfamily in the frozen target has a nonempty intersection for every pair of its members, including an equal pair.",
+          "hypotheses": "The target assumes a finite nonempty ground set and lower closure of the ambient family. Any historical family with at least two members has a finite nonempty union that can serve as the ground set.",
+          "reviewer": "site-review-f7WcIlOybq8XP_hcj4s9FTR4eYGbXN_8F9OcipDZzU8",
+          "scope": "The full finite conjecture is the subject of Chang, Liu, and Liu's Theorem 1.1 and of Ellis, Filmus, and Friedgut's Theorem 1. The 1974 ordered-injection theorem applies to a restricted class. The projective-plane case mentioned on printed page 17 is an instance of the same general question.",
+          "source_statement": "Václav Chvátal's Problem 25 in Selected combinatorial research problems, STAN-CS-72-292, June 1972, asks “Among the largest intersecting subfamilies of an independence system, there is always a star.” The sentence and the restriction to families with at least two members appear on printed page 16, which is PDF page 18. The problem continues on printed page 17. Erdős Problems 701 gives the equivalent fixed-center cardinal bound."
+        },
+        "dependencies": "Mathlib supplies the inclusion order and cardinal arithmetic. Palomar registration PALOMAR-2026-09-17-000004 version 1 records a passing Comparator and NanoDa verification at boonsuan/chvatal commit c46f715af9d400523eb0d4c9c0d2335abbdc9fdd, run 35180238681 attempt 1. Its matched SHA-256 values bind Challenge.lean, Solution.lean, and the mechanical report to the registration. The verified ChvatalSubmission.chvatal is the general per-subfamily bound. The imported Chvatal.Main provides the fixed-center corollary outside the nine declarations individually selected by Comparator. The frozen portal proposition is related by finite-set transport and maximization, with its own Lean4Human verification status still awaiting review.",
+        "domains": "A finite nonempty type represents a ground set of any positive finite cardinality. Each subset, family of subsets, and subfamily is finite as a consequence, and the natural sizes agree with their subtype cardinals.",
+        "evidence": {
+          "audit_sha256": "766f6946113a5e392fd557aec7e2ba970af1156521f2767a8a3cb875cfa5775b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90639a2970022df2dcc0b6343c4c8c424c5bd9f0389bf45e75f1941b803daca0"
+        },
+        "nonvacuity": "The report's three-point example contains intersecting families of size three both with and without a common element. A hereditary family with a nonempty member always has a nonempty star, so the comparison has positive-size instances.",
+        "preparer": "site-publication-a25764399927027657278983fedf186c8dd41c3e",
+        "reviewer": "site-review-f7WcIlOybq8XP_hcj4s9FTR4eYGbXN_8F9OcipDZzU8",
+        "source_sha256": "4191bc4d804074eba42949e25b05118e3a8e0f463faf747eeed7c15507c6b736",
+        "target_digest": "eb5f663b447d886e275f80bdca6efd4fb992a40aeb9b02176822d2f1a94361db"
+      },
       "source": {
         "authors": [
           "Václav Chvátal"
@@ -34,7 +58,7 @@
         "revision": "a25764399927027657278983fedf186c8dd41c3e",
         "sha256": "4191bc4d804074eba42949e25b05118e3a8e0f463faf747eeed7c15507c6b736"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eb5f663b447d886e275f80bdca6efd4fb992a40aeb9b02176822d2f1a94361db"
     }
   }
